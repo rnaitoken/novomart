@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novomart — Productos Digitales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0A0A0F;
+      --white: #F7F7F2;
+      --accent: #6C47FF;
+      --accent2: #B8FF57;
+      --mid: #1C1C26;
+      --muted: #6B6B80;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #1e1e2e;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white); }
+
+    /* HERO */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--mid);
+      border: 1px solid #2e2e42;
+      color: var(--accent2);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid #2e2e42;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid #1e1e2e;
+      margin: 3rem 2rem;
+    }
+
+    /* PRODUCTS */
+    .section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--mid);
+      border: 1px solid #2a2a3a;
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* HIGHLIGHT STRIP */
+    .strip {
+      background: var(--mid);
+      border-top: 1px solid #1e1e2e;
+      border-bottom: 1px solid #1e1e2e;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .strip p {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 700;
+      color: var(--white);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .strip p span {
+      color: var(--accent2);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid #1e1e2e;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--white);
+      font-family: 'Syne', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Novo<span>mart</span></div>
+    <a href="mailto:info@novomart.com">Contacto</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">Productos Digitales</div>
+    <h1>Conocimiento que se <em>convierte</em> en ingresos</h1>
+    <p>Creamos y distribuimos productos digitales de alto valor — herramientas, guías y sistemas para emprendedores digitales.</p>
+    <div class="cta-group">
+      <a href="#productos" class="btn-primary">Ver productos</a>
+      <a href="mailto:info@novomart.com" class="btn-ghost">Contactar</a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section" id="productos">
+    <div class="section-label">Lo que ofrecemos</div>
+    <h2>Productos para crecer online</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🤖</div>
+        <h3>Herramientas de IA</h3>
+        <p>Packs de prompts, automatizaciones y sistemas listos para usar con inteligencia artificial.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📚</div>
+        <h3>Ebooks y guías</h3>
+        <p>Contenido práctico y directo al punto para implementar estrategias digitales desde el primer día.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗂️</div>
+        <h3>Templates y sistemas</h3>
+        <p>Plantillas digitales profesionales para organizar, vender y escalar tu negocio online.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Formación digital</h3>
+        <p>Cursos y recursos enfocados en marketing digital, automatización e ingresos pasivos.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <p>Productos creados con <span>inteligencia artificial</span> y distribuidos globalmente.</p>
+  </div>
+
+  <footer>
+    <strong>Novomart</strong> &mdash; Todos los derechos reservados &copy; 2026
+  </footer>
+
+</body>
+</html>
